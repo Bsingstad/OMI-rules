@@ -1,8 +1,8 @@
 <div align="center">
 
-# omi-rules
+# OMI-rules
 
-**Open, literature-based detection of occlusion myocardial infarction (OMI) patterns on the 12-lead ECG**
+**Open, literature-based detection of occlusion myocardial infarction (OMI) patterns from 12-lead ECG**
 
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
