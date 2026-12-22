@@ -1,0 +1,23 @@
+title: "[Question] "
+labels: ["question"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Questions are welcome from everyone: clinicians, students, researchers and developers.
+        There are no silly questions. Clinical questions about how a rule works, or why it fired
+        or did not fire, are very welcome too.
+  - type: textarea
+    id: question
+    attributes:
+      label: Your question
+      description: Mention the rule id (for example `de_winter`) if your question is about a specific rule.
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Patient privacy
+      options:
+        - label: My post contains no patient ECGs, screenshots with identifiers or per-patient outputs.
+          required: true

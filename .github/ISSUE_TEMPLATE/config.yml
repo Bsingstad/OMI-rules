@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: 💬 Ask a question
+    url: https://github.com/Bsingstad/OMI-rules/discussions/categories/q-a
+    about: Questions about the rules, ECG criteria or using omi-rules. No issue needed.
+  - name: 💡 Share an idea
+    url: https://github.com/Bsingstad/OMI-rules/discussions/categories/ideas
+    about: Ideas for patterns, features or validation studies, open for discussion.
+  - name: 🖼️ Synthetic-ECG gallery
+    url: https://github.com/Bsingstad/OMI-rules/blob/main/docs/GALLERY.md
+    about: See what each rule detects before reporting.

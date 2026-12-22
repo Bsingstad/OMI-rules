@@ -1,0 +1,73 @@
+name: release
+
+# Push a version tag to publish a GitHub release with notes that thank contributors by name:
+#   git tag v0.2.0 && git push origin v0.2.0
+# The notes combine GitHub's generated changelog (merged PRs + "New Contributors") with the
+# people who verified rules in issues labelled `verification` since the previous release, so that
+# non-code contributions are thanked too. With the Zenodo GitHub integration switched on, each
+# release is archived and gets a DOI.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  issues: read
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(python -c "import tomllib; print(tomllib.load(open('pyproject.toml','rb'))['project']['version'])")
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::Tag $GITHUB_REF_NAME does not match pyproject.toml version $version"; exit 1
+          fi
+
+      - name: Run the tests
+        run: |
+          python -m pip install -e ".[io,dev]"
+          python -m pytest
+
+      - name: Collect rule verifiers since the previous release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          prev=$(git describe --tags --abbrev=0 "$GITHUB_REF_NAME^" 2>/dev/null || true)
+          since=$( [ -n "$prev" ] && git log -1 --format=%cI "$prev" || echo "1970-01-01T00:00:00Z" )
+          echo "Previous release: ${prev:-none} ($since)"
+          gh api --paginate "repos/$GITHUB_REPOSITORY/issues?labels=verification&state=all&since=$since&per_page=100" \
+            --jq '.[] | select(.pull_request == null) | .number' > issues.txt
+          : > people.txt
+          while read -r n; do
+            gh api --paginate "repos/$GITHUB_REPOSITORY/issues/$n/comments?since=$since&per_page=100" \
+              --jq '.[] | select(.user.type == "User") | .user.login' >> people.txt
+          done < issues.txt
+          sort -u people.txt | grep -v -x -F "${{ github.repository_owner }}" > verifiers.txt || true
+          {
+            if [ -s verifiers.txt ]; then
+              echo "## 🩺 Thank you, rule verifiers"
+              echo
+              echo -n "Checked rules against their primary sources in this release: "
+              sed 's/^/@/' verifiers.txt | paste -sd ',' | sed 's/,/, /g'
+              echo
+            fi
+          } > extra_notes.md
+          cat extra_notes.md
+
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --verify-tag --generate-notes \
+            --title "omi-rules $GITHUB_REF_NAME" --notes-file extra_notes.md

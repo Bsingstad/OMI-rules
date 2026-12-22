@@ -1,0 +1,18 @@
+# Categories for GitHub's automatically generated release notes (used by workflows/release.yml).
+# PRs are sorted by label; GitHub also adds a "New Contributors" section that thanks first-time
+# contributors by name.
+changelog:
+  exclude:
+    labels: [skip-changelog]
+    authors: [dependabot, github-actions]
+  categories:
+    - title: 🫀 New rules and patterns
+      labels: [new-rule]
+    - title: ✅ Rule verification and criteria fixes
+      labels: [verification]
+    - title: 🐛 Bug fixes
+      labels: [bug]
+    - title: 📖 Documentation
+      labels: [documentation]
+    - title: 🔧 Other changes
+      labels: ["*"]

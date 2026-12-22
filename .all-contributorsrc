@@ -1,0 +1,27 @@
+{
+  "projectName": "OMI-rules",
+  "projectOwner": "Bsingstad",
+  "repoType": "github",
+  "repoHost": "https://github.com",
+  "files": ["README.md"],
+  "imageSize": 80,
+  "commit": false,
+  "commitConvention": "none",
+  "contributorsPerLine": 7,
+  "linkToUsage": false,
+  "types": {
+    "verification": {
+      "symbol": "🩺",
+      "description": "Rule verification against primary sources"
+    }
+  },
+  "contributors": [
+    {
+      "login": "Bsingstad",
+      "name": "Bjørn-Jostein Singstad",
+      "avatar_url": "https://avatars.githubusercontent.com/Bsingstad",
+      "profile": "https://github.com/Bsingstad",
+      "contributions": ["code", "research", "doc", "maintenance", "ideas"]
+    }
+  ]
+}

@@ -13,6 +13,7 @@ from fixing a typo to adding a new OMI pattern.
 - [Recipe: verify a criterion against its source](#recipe-verify-a-criterion-against-its-source)
 - [Recipe: report a bug or a surprising result](#recipe-report-a-bug-or-a-surprising-result)
 - [Pull request checklist](#pull-request-checklist)
+- [Credit and authorship](#credit-and-authorship)
 - [Getting help](#getting-help)
 
 ## Ways to contribute
@@ -150,6 +151,8 @@ are complete. If the code knowingly deviates from the paper, document it with
 - Add the criteria, the source and any inferred thresholds to
   [docs/LITERATURE.md](docs/LITERATURE.md).
 - Regenerate the rule catalogue: `omi-rules rules --markdown > docs/RULES.md`.
+- Regenerate the gallery, which draws your positive test case:
+  `pip install -e ".[docs]"` then `python scripts/make_gallery.py`.
 - If the README pattern table should mention it, add it there too.
 
 ### 6. Run everything
@@ -169,13 +172,19 @@ the criteria as well as the code.
 
 This is one of the most valuable contributions, and no coding is needed.
 
-1. Pick a criterion marked ⚠️ in [docs/LITERATURE.md](docs/LITERATURE.md).
-2. Read the primary publication.
-3. Compare it with the rule's `description` and code (`omi-rules rules` lists every rule and its
-   module).
-4. Open an issue titled "Verification: `<rule_id>`" with the reference, the relevant quote or
-   table, and whether the implementation matches. If you are confident, open a pull request that
-   removes the ⚠️ marker or fixes the threshold.
+1. Pick an open issue labelled
+   [`verification`](https://github.com/Bsingstad/OMI-rules/issues?q=is%3Aissue+is%3Aopen+label%3Averification)
+   (there is one per rule; those labelled `needs source check` are the most urgent) and comment
+   "I'll take this".
+2. Read the primary publication linked in the issue. The rule's picture in the
+   [gallery](docs/GALLERY.md) shows an example that it detects.
+3. Compare the publication with the implementation summarised in the issue (description, thresholds,
+   link to the code).
+4. Post your verdict as a comment, using the template in the issue, with the relevant quote, table
+   or figure. If you are confident, open a pull request that removes the ⚠️ marker in
+   `docs/LITERATURE.md` or fixes the threshold.
+
+Maintainers can regenerate the issues from the code with `python scripts/make_verification_issues.py`.
 
 ## Recipe: report a bug or a surprising result
 
@@ -196,9 +205,49 @@ Open an issue with:
 - [ ] No patient data, identifiers or per-patient outputs anywhere in the diff.
 - [ ] AI assistance (if any) disclosed in the PR description.
 
+## Credit and authorship
+
+We want every contribution to be visible, and substantial contributions to count academically.
+
+### Everyone is credited
+
+- **Contributors list.** Everyone who contributes is listed in the README's
+  [Contributors](README.md#contributors) section, by contribution type: code, rule verification,
+  review, ideas, documentation, tests or validation. Non-code work such as checking a rule against
+  its source counts just as much as code.
+- **Release notes.** Each release thanks the people whose work it contains, by name.
+- **Software releases.** Contributors with substantial contributions are listed as creators of the
+  archived (Zenodo) software release, so the release DOI credits them.
+
+### Authorship on papers
+
+Future papers about omi-rules (for example a software paper update or a validation study) follow
+the [ICMJE (Vancouver) authorship criteria](https://www.icmje.org/recommendations/browse/roles-and-responsibilities/defining-the-role-of-authors-and-contributors.html),
+which Norwegian research-ethics guidelines also refer to. Authors must:
+
+1. have made a **substantial contribution** to the work, such as implementing or substantially
+   revising rules or core modules, verifying a set of rules against their primary sources in a way
+   that changed or confirmed the implementation, or contributing a validation on their own data
+   (aggregate results only);
+2. help **draft or critically revise** the manuscript;
+3. **approve** the final version; and
+4. agree to be **accountable** for the work.
+
+Contributors who meet criterion 1 are **invited** to co-author before submission and can take part
+in criteria 2–4. Anyone can decline. Contributions that do not meet all four criteria are
+acknowledged by name in the paper. Author order is discussed openly among the authors. Disagreements
+are resolved under the authors' institutional guidelines.
+
+The examples in criterion 1 are a guide, not a quota. If you are unsure whether your work
+qualifies, ask in an issue or contact the maintainers; we would rather discuss it early.
+
+Generative AI tools cannot be authors. Their use is disclosed instead (see
+[docs/AI_USE.md](docs/AI_USE.md)).
+
 ## Getting help
 
-- **Questions and ideas:** open an issue. Questions are welcome; there are no silly ones.
+- **Questions and ideas:** ask in [GitHub Discussions](https://github.com/Bsingstad/OMI-rules/discussions).
+  Questions are welcome; there are no silly ones.
 - **Bugs:** see the bug recipe above.
 - **Security or patient-data concerns:** please do not open a public issue; contact the
   maintainers privately.

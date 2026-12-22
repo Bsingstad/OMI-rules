@@ -24,6 +24,7 @@ dependencies = [
 [project.optional-dependencies]
 io = ["wfdb>=4.0", "pandas>=1.5"]
 dev = ["pytest>=7"]
+docs = ["matplotlib>=3.6", "pillow>=9.1"]
 
 [project.scripts]
 omi-rules = "omi_rules.cli:main"

@@ -4,10 +4,13 @@
 
 **Open, literature-based detection of occlusion myocardial infarction (OMI) patterns from 12-lead ECG**
 
+[![tests](https://github.com/Bsingstad/OMI-rules/actions/workflows/tests.yml/badge.svg)](https://github.com/Bsingstad/OMI-rules/actions/workflows/tests.yml)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.10-blue)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 [![Rules](https://img.shields.io/badge/rules-43-orange)](docs/RULES.md)
+[![Gallery](https://img.shields.io/badge/gallery-43%20synthetic%20ECGs-e74c3c)](docs/GALLERY.md)
 [![Contributions welcome](https://img.shields.io/badge/contributions-welcome-brightgreen)](CONTRIBUTING.md)
+[![Discussions](https://img.shields.io/badge/ask-Discussions-8957e5?logo=github)](https://github.com/Bsingstad/OMI-rules/discussions)
 [![Research use only](https://img.shields.io/badge/use-research%20only-lightgrey)](#research-use-only)
 
 </div>
@@ -53,8 +56,8 @@ Supportive / modifying findings:
 ## Quick start
 
 ```bash
-git clone <repository-url>
-cd OMI-detection-rules
+git clone https://github.com/Bsingstad/OMI-rules.git
+cd OMI-rules
 pip install -e ".[io]"         # numpy, scipy (+ wfdb and pandas for file input)
 ```
 
@@ -96,6 +99,15 @@ No signal? Build `ECGMeasurements` yourself, from manual reading or another ECG 
 
 The full rule list is in [docs/RULES.md](docs/RULES.md). Criteria, thresholds and sources are in
 [docs/LITERATURE.md](docs/LITERATURE.md).
+
+### 🖼️ See what each rule detects
+
+The **[synthetic-ECG gallery](docs/GALLERY.md)** has one picture per rule, drawn from the rule's
+tested example, with the leads the rule reports in red. For example, the de Winter pattern:
+
+<p align="center"><a href="docs/GALLERY.md#de-winter"><img src="docs/gallery/de_winter.png" width="560" alt="Synthetic de Winter pattern: up-sloping ST depression into tall T waves in V2-V4"></a></p>
+
+<sub>Schematic reconstructions of synthetic measurements, not patient ECGs.</sub>
 
 ## How it works
 
@@ -161,8 +173,11 @@ measurement transfer) before interpreting these numbers.
 **Contributions are very welcome**, from cardiologists, ECG researchers, data scientists and
 students alike. You don't need to write code to help:
 
-- 🩺 **Check a criterion** against its primary paper. Items marked ⚠️ in
-  [docs/LITERATURE.md](docs/LITERATURE.md) need verification.
+- 🩺 **Check a rule** against its primary paper: pick an issue labelled
+  [`verification`](https://github.com/Bsingstad/OMI-rules/issues?q=is%3Aissue+is%3Aopen+label%3Averification).
+  It takes about 20 minutes and needs no coding. Rules marked ⚠️ in
+  [docs/LITERATURE.md](docs/LITERATURE.md) are the most urgent.
+- 💬 **Ask or answer a question** in [Discussions](https://github.com/Bsingstad/OMI-rules/discussions).
 - ➕ **Add a new OMI pattern**: there is a step-by-step recipe.
 - 🧪 **Add test cases**, especially tricky near-misses and mimics.
 - 🔌 **Add an input format**, for example DICOM or HL7 aECG XML readers in `omi_rules.io`.
@@ -170,6 +185,29 @@ students alike. You don't need to write code to help:
 
 Start with **[CONTRIBUTING.md](CONTRIBUTING.md)**. It includes a recipe for adding a rule in
 seven steps. Please also read our [Code of Conduct](CODE_OF_CONDUCT.md).
+
+**Every contribution is credited.** Contributors are listed below, releases thank contributors by
+name, and substantial contributors are invited to co-author future papers
+([authorship policy](CONTRIBUTING.md#credit-and-authorship)).
+
+### Contributors
+
+<!-- ALL-CONTRIBUTORS-LIST:START - Do not remove or modify this section -->
+<!-- prettier-ignore-start -->
+<!-- markdownlint-disable -->
+<table>
+  <tbody>
+    <tr>
+      <td align="center" valign="top" width="14.28%"><a href="https://github.com/Bsingstad"><img src="https://avatars.githubusercontent.com/Bsingstad?s=80" width="80px;" alt="Bjørn-Jostein Singstad"/><br /><sub><b>Bjørn-Jostein Singstad</b></sub></a><br />💻 🔬 📖 🚧 🤔</td>
+    </tr>
+  </tbody>
+</table>
+<!-- markdownlint-restore -->
+<!-- prettier-ignore-end -->
+<!-- ALL-CONTRIBUTORS-LIST:END -->
+
+<sub>Key: 💻 code · 🩺 rule verification · 🔬 research · 📖 documentation · 👀 review ·
+⚠️ tests · 🤔 ideas · 🚧 maintenance. Built with [all-contributors](https://allcontributors.org).</sub>
 
 ## Development
 
