@@ -13,6 +13,6 @@ of background, experience or identity. We expect participants to:
 Unacceptable behaviour includes harassment, personal attacks, discriminatory language, and
 publishing others' private information.
 
-**Reporting:** contact the maintainers at [TODO: add a contact address]. All reports are handled
+**Reporting:**  All reports are handled
 confidentially. Maintainers may take any action they deem appropriate, as described in the
 Contributor Covenant's enforcement guidelines.
