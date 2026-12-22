@@ -1,0 +1,43 @@
+# ---- Python / tooling -----------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+build/
+dist/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+.claude/settings.local.json
+
+# ---- Never commit patient-derived data ------------------------------------------------------
+# raw ECGs, per-record measurement caches and per-record outputs
+*.jsonl
+*.dat
+*.hea
+*.med
+*.dcm
+data/
+
+# Evaluation outputs (contain per-record or cohort results; check data-sharing terms first)
+results/
+
+# ---- Not part of the software / JOSS submission ---------------------------------------------
+# Journal-article drafts for Elsevier (the JOSS paper lives in paper/)
+elsarticle/
+manuscript/
+*.zip
+
+# Study-specific analysis scripts that depend on private data or local model pipelines
+scripts/analyze_model_vs_rules.py
+scripts/combine_chongqing_inference.py
+scripts/run_ostfold_rules.py
+
+# JOSS draft-PDF build products (built by .github/workflows/draft-pdf.yml)
+paper/paper.pdf
+paper/paper.jats
+paper/jats/
