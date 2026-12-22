@@ -201,6 +201,6 @@ Open an issue with:
 - **Questions and ideas:** open an issue. Questions are welcome; there are no silly ones.
 - **Bugs:** see the bug recipe above.
 - **Security or patient-data concerns:** please do not open a public issue; contact the
-  maintainers privately [TODO: add contact address].
+  maintainers privately.
 
 Thank you for helping make OMI detection more transparent! 🫀
