@@ -223,7 +223,7 @@ class IschemicSTDTWI(Rule):
         def twi(lm):
             rs = h.r_s_ratio(lm)
             prominent = (lm.qrs_positive or 0) >= p["prominent_r_mv"] or (rs is not None and rs > 1)
-            return lm.t_neg_amp is not None and lm.t_neg_amp <= -p["twi_mv"] and prominent
+            return lm.t_neg_amp is not None and lm.t_neg_amp < -p["twi_mv"] and prominent
 
         std = h.contiguous_subset(h.leads_meeting(ecg, STE_LEADS, isch_std))
         tw = h.contiguous_subset(h.leads_meeting(ecg, STE_LEADS, twi))

@@ -25,7 +25,7 @@ ST_POINTS = {"j": "st_j", "j20": "st_j20", "j40": "st_j40", "j60": "st_j60", "j8
 
 def mm(x_mm: float) -> float:
     """Millimetres (at 10 mm/mV) -> millivolts."""
-    return x_mm * MV_PER_MM
+    return round(x_mm * MV_PER_MM, 12)
 
 
 def to_mm(x_mv: Optional[float]) -> Optional[float]:
@@ -100,7 +100,8 @@ def esc_ste_leads(ecg: ECGMeasurements, leads: Iterable[str], sex: Optional[Sex]
     out = []
     for ld in leads:
         v = st_at(ecg.lead(ld), "j")
-        if v is not None and v >= scale * esc_ste_threshold_mv(ld, sex, age, unknown_sex_policy):
+        thr = round(scale * esc_ste_threshold_mv(ld, sex, age, unknown_sex_policy), 12)
+        if v is not None and v >= thr:
             out.append(ld)
     return out
 

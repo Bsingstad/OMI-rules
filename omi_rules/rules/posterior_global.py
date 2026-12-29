@@ -2,7 +2,7 @@
 
 * ``posterior_omi``        - ischaemic STD maximal in V1-V4 (Meyers 2021; 4th UDMI; ACC 2022).
 * ``northern_omi``         - STE in aVR and aVL with inferior/lateral STD (Ricci 2025; Ni 2026).
-* ``diffuse_std_avr_ste``  - STD >= 1 mm in >= 8 leads with STE in aVR/V1 (ESC 2023) - high-risk,
+* ``diffuse_std_avr_ste``  - STD >= 1 mm in >= 6 leads with STE in aVR/V1 (ESC 2023) - high-risk,
                              usually NOT an acute occlusion.
 """
 from __future__ import annotations
@@ -145,12 +145,12 @@ class DiffuseSTDavrSTE(Rule):
     category = Category.HIGH_RISK
     evidence_level = EvidenceLevel.GUIDELINE
     territory = "left main / three-vessel subendocardial ischaemia"
-    description = ("ST depression >= 1 mm in >= 8 leads with ST elevation in aVR and/or V1 (ESC 2023): "
-                   "suggests left-main / LM-equivalent or three-vessel ischaemia. Usually NOT an acute "
-                   "occlusion (Knotts 2013) but very high risk. STE aVR > V1 favours left main "
-                   "(Yamaji 2001).")
+    description = ("ST depression >= 1 mm in >= 6 surface leads with ST elevation in aVR and/or V1 "
+                   "(ESC 2023; Knotts 2013 evaluated > 7 leads): suggests left-main / LM-equivalent or "
+                   "multivessel subendocardial ischaemia. Usually NOT an acute occlusion (Knotts 2013) "
+                   "but very high risk. STE aVR > V1 favours left main (Yamaji 2001).")
     references = (refs.ESC2023, refs.YAMAJI2001, refs.KNOTTS2013)
-    default_params = {"std_mv": 0.1, "min_leads": 8, "borderline_min_leads": 6, "ste_mv": 0.05}
+    default_params = {"std_mv": 0.1, "min_leads": 6, "borderline_min_leads": 5, "ste_mv": 0.05}
 
     def evaluate(self, ctx: RuleContext):
         ecg = ctx.ecg

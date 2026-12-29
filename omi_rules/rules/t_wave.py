@@ -144,8 +144,8 @@ class DeWinter(Rule):
                    "STE in aVR and without precordial STE. ~2% of anterior MI; proximal LAD occlusion. "
                    "'Tall' is operationalised as T >= 0.5 mV and >= 50% of the QRS amplitude.")
     references = (refs.DEWINTER2008, refs.VEROUDEN2009, refs.RICCI2025)
-    default_params = {"std_mv": 0.1, "borderline_std_mv": 0.05, "tall_t_mv": 0.5, "tall_t_ratio": 0.5,
-                      "min_upslope_mv_per_s": 0.5, "avr_ste_mv": 0.05}
+    default_params = {"std_mv": 0.1, "max_std_mv": 0.3, "borderline_std_mv": 0.05, "tall_t_mv": 0.5,
+                      "tall_t_ratio": 0.5, "min_upslope_mv_per_s": 0.5, "avr_ste_mv": 0.05}
 
     def evaluate(self, ctx: RuleContext):
         ecg, cs = ctx.ecg, ctx.conduction
@@ -163,7 +163,8 @@ class DeWinter(Rule):
                     and lm.t_pos_amp >= p["tall_t_ratio"] * lm.qrs_peak_to_peak)
 
         def dw(lm, std):
-            return (lm.st_j is not None and lm.st_j <= -std and lm.st_slope is not None
+            return (lm.st_j is not None and -p["max_std_mv"] <= lm.st_j <= -std
+                    and lm.st_slope is not None
                     and lm.st_slope >= p["min_upslope_mv_per_s"] and tall_t(lm)
                     and lm.t_morphology in (TMorphology.UPRIGHT, TMorphology.BIPHASIC_NEG_POS))
 
@@ -171,7 +172,7 @@ class DeWinter(Rule):
         weak = h.leads_meeting(ecg, prec, lambda lm: dw(lm, p["borderline_std_mv"]))
         prec_ste = h.ste_leads(ecg, prec, 0.1)
         avr = ecg.value("aVR", "st_j")
-        crit = [self.crit("upsloping_std_tall_t", "up-sloping STD >= 1 mm into tall T in >= 2 contiguous "
+        crit = [self.crit("upsloping_std_tall_t", "up-sloping STD 1-3 mm into tall T in >= 2 contiguous "
                           "precordial leads", bool(full), full),
                 self.crit("avr_ste", "STE in aVR (supportive)", None if avr is None else avr >= p["avr_ste_mv"],
                           ["aVR"], st_mm=h.to_mm(avr)),
