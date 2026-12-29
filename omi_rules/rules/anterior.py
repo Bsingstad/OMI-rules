@@ -115,7 +115,7 @@ class _LADFormulaBase(Rule):
         return vals
 
     def _gate(self, ctx: RuleContext):
-        """Return (applicable, reason). Mirrors the derivation-population exclusions."""
+        """Return (applicable, reason). Approximate the study exclusions; see LITERATURE.md."""
         ecg = ctx.ecg
         conf = h.depolarization_confounders(ctx.conduction, rbbb=True)
         if conf:
@@ -125,8 +125,9 @@ class _LADFormulaBase(Rule):
         if not ste:
             return False, "no STE >= 1 mm in V2-V4 (formula only for anterior STE)"
         obvious = []
-        if h.ste_leads(ecg, ("V1", "V2", "V3", "V4", "V5", "V6"), p["max_ste_mv"]):
-            obvious.append("STE >= 5 mm")
+        if h.leads_meeting(ecg, ("V1", "V2", "V3", "V4", "V5", "V6"),
+                           lambda lm: lm.st_j is not None and lm.st_j > p["max_ste_mv"]):
+            obvious.append("STE > 5 mm")
         if h.std_leads(ecg, ("II", "III", "aVF"), 0.05):
             obvious.append("inferior reciprocal STD")
         if h.std_leads(ecg, ("V1", "V2", "V3", "V4", "V5", "V6"), 0.05):
@@ -135,7 +136,7 @@ class _LADFormulaBase(Rule):
                            lambda lm: lm.t_morphology == TMorphology.INVERTED):
             obvious.append("T inversion V2-V6")
         if h.leads_meeting(ecg, ("V2", "V3", "V4"),
-                           lambda lm: (lm.q_amp or 0) <= -0.1 or ((lm.q_amp or 0) < 0 and (lm.r_amp or 0) < 0.025)):
+                           lambda lm: lm.q_amp is not None and lm.q_amp < 0):
             obvious.append("Q waves V2-V4")
         tq = ctx.findings.get("terminal_qrs_distortion")
         if tq is not None and tq.status == Status.PRESENT:
@@ -155,7 +156,9 @@ class LADFormula4Var(_LADFormulaBase):
     description = ("Driver 2017: 0.052*QTc(Bazett, ms) - 0.151*QRSV2(mm, R+S) - 0.268*RV4(mm) + "
                    "1.062*STE60V3(mm, ST 60 ms after J in V3); >= 18.2 favours LAD occlusion. Only for "
                    "STE >= 1 mm in V2-V4 without obvious OMI features. Externally validated by "
-                   "Bozbeyoglu 2018 (sens 83%, spec 88%). Borderline 17.75-18.2.")
+                   "Bozbeyoglu 2018 (sens 83%, spec 88%). Borderline 17.75-18.2 is a local policy using "
+                   "Driver's alternative sensitivity-oriented cutpoint, not a published category. "
+                   "The ECG eligibility gate approximates the study exclusions.")
     references = (refs.DRIVER2017, refs.BOZBEYOGLU2018, refs.SMITH2012_FORMULA, refs.RICCI2025)
     requires = ("terminal_qrs_distortion",)
     default_params = {**_LADFormulaBase.default_params, "cutoff": 18.2, "borderline": 17.75}
@@ -187,7 +190,8 @@ class LADFormula3Var(_LADFormulaBase):
     category = Category.MODIFIER
     evidence_level = EvidenceLevel.VALIDATED
     description = ("Smith 2012: 1.196*STE60V3(mm) + 0.059*QTc(ms) - 0.326*RV4(mm); > 23.4 favours LAD "
-                   "occlusion. Superseded by the 4-variable formula; reported for comparison only.")
+                   "occlusion. Superseded by the 4-variable formula; reported for comparison only. "
+                   "The ECG eligibility gate approximates the study exclusions.")
     references = (refs.SMITH2012_FORMULA, refs.BOZBEYOGLU2018)
     requires = ("terminal_qrs_distortion",)
     default_params = {**_LADFormulaBase.default_params, "cutoff": 23.4}

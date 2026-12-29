@@ -244,35 +244,64 @@ class PathologicalQWaves(Rule):
     name = "Pathological Q waves (4th UDMI)"
     category = Category.MODIFIER
     evidence_level = EvidenceLevel.GUIDELINE
-    description = ("Any Q wave >= 20 ms or QS complex in V2-V3; or Q >= 30 ms and >= 1 mm deep (or QS) "
+    description = ("Any Q wave > 20 ms or QS complex in V2-V3; or Q >= 30 ms and >= 1 mm deep (or QS) "
                    "in I, II, aVL, aVF or V4-V6 in any two contiguous leads. Indicates prior or evolving "
-                   "infarction (with STE: consider LV aneurysm vs subacute OMI).")
+                   "infarction (with STE: consider LV aneurysm vs subacute OMI). Not applicable in LVH or LBBB.")
     references = (refs.UDMI4,)
     default_params = {"qs_r_max_mv": 0.025}
 
     def evaluate(self, ctx: RuleContext):
         ecg, cs = ctx.ecg, ctx.conduction
-        conf = h.depolarization_confounders(cs, rbbb=False)
+        conf = h.depolarization_confounders(cs, rbbb=False, lvh=True)
         if conf:
             return self.not_applicable(f"{', '.join(conf)}")
         p = self.params
 
         def qs(lm):
-            return lm.q_amp is not None and lm.q_amp < 0 and (lm.r_amp or 0) <= p["qs_r_max_mv"]
+            # A known positive deflection above the tolerance rules out QS.
+            # None means unmeasured, not a zero-amplitude R (or R prime).
+            if lm is None or lm.q_amp is None:
+                return None
+            if lm.q_amp >= 0:
+                return False
+            positive = (lm.r_amp, lm.r_prime_amp)
+            if any(v is not None and v > p["qs_r_max_mv"] for v in positive):
+                return False
+            if any(v is None for v in positive):
+                return None
+            return True
 
-        def q_v23(lm):
-            return qs(lm) or (lm.q_amp is not None and lm.q_amp < 0 and (lm.q_duration_ms or 0) >= 20)
+        def q_wave(lm, *, v23):
+            if lm is None or lm.q_amp is None:
+                return None
+            if lm.q_amp >= 0 or (not v23 and lm.q_amp > -0.1):
+                return False
+            if lm.q_duration_ms is None:
+                return None
+            return lm.q_duration_ms > 20 if v23 else lm.q_duration_ms >= 30
 
-        def q_other(lm):
-            return qs(lm) or (lm.q_amp is not None and lm.q_amp <= -0.1 and (lm.q_duration_ms or 0) >= 30)
+        def qualifies(lm, *, v23):
+            results = (qs(lm), q_wave(lm, v23=v23))
+            if True in results:
+                return True
+            return None if None in results else False
 
-        a = h.leads_meeting(ecg, ("V2", "V3"), q_v23)
-        b = h.contiguous_subset(h.leads_meeting(ecg, ("I", "II", "aVL", "aVF", "V4", "V5", "V6"), q_other))
-        crit = [self.crit("q_v2v3", "Q >= 20 ms or QS in V2-V3", bool(a), a),
-                self.crit("q_contiguous", "Q >= 30 ms & >= 1 mm or QS in 2 contiguous leads", bool(b), b)]
+        v23 = {ld: qualifies(ecg.lead(ld), v23=True) for ld in ("V2", "V3")}
+        other = {ld: qualifies(ecg.lead(ld), v23=False)
+                 for ld in ("I", "II", "aVL", "aVF", "V4", "V5", "V6")}
+        a = [ld for ld, result in v23.items() if result is True]
+        b = h.contiguous_subset(ld for ld, result in other.items() if result is True)
+        # A missing input is only decisive if it could change a negative result.
+        possible_pair = h.has_any_contiguous(ld for ld, result in other.items() if result is not False)
+        a_met = True if a else None if None in v23.values() else False
+        b_met = True if b else None if possible_pair else False
+        crit = [self.crit("q_v2v3", "Q > 20 ms or QS in V2-V3", a_met, a),
+                self.crit("q_contiguous", "Q >= 30 ms & >= 1 mm or QS in 2 contiguous leads", b_met, b)]
         if a or b:
             return self.result(Status.PRESENT, crit, leads=a + b,
                                explanation=f"pathological Q waves in {', '.join(a + b)}")
+        if a_met is None or b_met is None:
+            return self.not_evaluable("missing measurements could change Q/QS criteria", crit)
         return self.result(Status.ABSENT, crit, explanation="no pathological Q waves")
 
 

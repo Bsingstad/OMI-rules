@@ -118,6 +118,8 @@ class BarcelonaCriteria(Rule):
     default_params = {"st_mv": 0.1, "low_voltage_mv": 0.6}
 
     def evaluate(self, ctx: RuleContext):
+        if ctx.conduction.ventricular_paced:
+            return self.not_applicable("ventricular pacing is outside the Barcelona study population")
         if not ctx.conduction.lbbb:
             return self.not_applicable("no LBBB")
         ecg, p = ctx.ecg, self.params

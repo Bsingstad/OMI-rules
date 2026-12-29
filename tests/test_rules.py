@@ -606,7 +606,7 @@ def test_lad_formula_4var_cutoff(qtc, expected):
 
 @pytest.mark.parametrize("extra,why", [
     ({"II": {"st_j": -0.10}, "III": {"st_j": -0.10}}, "inferior reciprocal STD"),
-    ({"V3": {"st_j": 0.55, "st_j60": 0.60}}, "STE >= 5 mm"),
+    ({"V3": {"st_j": 0.55, "st_j60": 0.60}}, "STE > 5 mm"),
     ({"V4": {"r_amp": 0.80, **INVERTED_T, "t_neg_amp": -0.20}}, "T inversion V2-V6"),
     ({"V2": {"r_amp": 0.30, "s_amp": -0.70, "q_amp": -0.15}}, "Q waves V2-V4"),
     ({"V3": {"st_j": 0.20, "st_j60": 0.30, "s_amp": 0.0}}, "terminal QRS distortion"),
