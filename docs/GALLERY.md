@@ -248,7 +248,7 @@ doesn't match the published pattern? Please open a
 
 ![Diffuse ST depression with ST elevation in aVR/V1](gallery/diffuse_std_avr_ste.png)
 
-> ST depression >= 1 mm in >= 8 leads with ST elevation in aVR and/or V1 (ESC 2023): suggests left-main / LM-equivalent or three-vessel ischaemia. Usually NOT an acute occlusion (Knotts 2013) but very high risk. STE aVR > V1 favours left main (Yamaji 2001).
+> ST depression >= 1 mm in >= 6 surface leads with ST elevation in aVR and/or V1 (ESC 2023; Knotts 2013 evaluated > 7 leads): suggests left-main / LM-equivalent or multivessel subendocardial ischaemia. Usually NOT an acute occlusion (Knotts 2013) but very high risk. STE aVR > V1 favours left main (Yamaji 2001).
 
 
 ## Supportive signs and modifiers

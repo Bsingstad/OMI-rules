@@ -150,7 +150,9 @@ class OMIEngine:
                  prior: Optional[ECGMeasurements] = None) -> OMIAssessment:
         clinical = clinical or ClinicalContext()
         conduction = classify_conduction(ecg, clinical, **self.conduction_params)
-        prior_conduction = classify_conduction(prior, clinical, **self.conduction_params) if prior else None
+        prior_clinical = ClinicalContext(sex=clinical.sex, age=clinical.age)
+        prior_conduction = (classify_conduction(prior, prior_clinical, **self.conduction_params)
+                            if prior else None)
         ctx = RuleContext(ecg=ecg, clinical=clinical, conduction=conduction, prior=prior,
                           prior_conduction=prior_conduction)
         notes: list[str] = list(ecg.quality_notes)

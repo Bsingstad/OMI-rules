@@ -376,14 +376,20 @@ def test_stemi_esc_sex_and_age_specific_v2_v3_thresholds(sex, age, st, expected)
 @pytest.mark.parametrize("sex,age,st", [
     (Sex.MALE, 60, 0.20),
     (Sex.MALE, 35, 0.25),
-    pytest.param(Sex.FEMALE, 60, 0.15, marks=pytest.mark.xfail(
-        strict=True,
-        reason="helpers.mm(1.5) == 0.15000000000000002 (float), so exactly 1.5 mm (0.15 mV) STE in "
-               "V2-V3 in a woman fails the '>= 1.5 mm' test (omi_rules/rules/helpers.py:28,58)")),
+    (Sex.FEMALE, 60, 0.15),
 ])
 def test_stemi_esc_exactly_at_threshold_is_present(sex, age, st):
     ecg = make_ecg({"V2": {"st_j": st}, "V3": {"st_j": st}})
     assert rule_status("stemi_esc", ecg, sex=sex, age=age) == PRESENT
+
+
+def test_stemi_esc_exact_borderline_fraction_avoids_float_drift():
+    # 75% of 2.0 mm = 1.5 mm (0.15 mV); 0.75 * 0.2 is 0.15000000000000002 in raw IEEE-754
+    ecg = make_ecg({"V2": {"st_j": 0.15}, "V3": {"st_j": 0.15}})
+    assert rule_status("stemi_esc", ecg, sex=Sex.MALE, age=60) == BORDERLINE
+    # 75% of 1.5 mm = 1.125 mm (0.1125 mV) in women
+    ecg_f = make_ecg({"V2": {"st_j": 0.1125}, "V3": {"st_j": 0.1125}})
+    assert rule_status("stemi_esc", ecg_f, sex=Sex.FEMALE, age=60) == BORDERLINE
 
 
 def test_stemi_esc_unknown_sex_policy():
@@ -452,12 +458,12 @@ def test_ischemic_std_twi_near_misses():
     assert rule_status("ischemic_std_twi", one) == ABSENT
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "rule description (and 4th UDMI) require T inversion > 1 mm, but stemi.py:226 uses "
-    "t_neg_amp <= -twi_mv (>= 1 mm), so exactly 1.0 mm TWI is counted"))
 def test_ischemic_twi_exactly_1mm_is_not_enough():
     ecg = make_ecg({ld: {**INVERTED_T, "t_neg_amp": -0.10} for ld in ("V5", "V6")})
     assert rule_status("ischemic_std_twi", ecg) == ABSENT
+    # strictly > 1 mm (4th UDMI) fires
+    deeper = make_ecg({ld: {**INVERTED_T, "t_neg_amp": -0.105} for ld in ("V5", "V6")})
+    assert rule_status("ischemic_std_twi", deeper) == PRESENT
 
 
 def test_pathological_q_near_misses():
@@ -496,12 +502,16 @@ def test_de_winter_near_misses():
     assert rule_status("de_winter", dw(-0.15, 0.05, t=0.30)) == ABSENT  # T not tall (0.3 mV < 50% QRS)
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "description says '1-3 mm up-sloping J-point ST depression' (de Winter 2008) but t_wave.py:164-167 "
-    "has no upper bound, so 5 mm up-sloping STD is still reported as de Winter"))
 def test_de_winter_std_above_3mm_is_not_de_winter():
     ecg = make_ecg({ld: {"st_j": -0.50, "st_j80": -0.10, "t_pos_amp": 1.10} for ld in ("V2", "V3", "V4")})
-    assert rule_status("de_winter", ecg) != PRESENT
+    assert rule_status("de_winter", ecg) == ABSENT
+    # exact 1 mm and 3 mm boundaries match de Winter 2008 (1-3 mm)
+    at_1mm = make_ecg({ld: {"st_j": -0.10, "st_j80": 0.05, "t_pos_amp": 1.10} for ld in ("V2", "V3", "V4")})
+    at_3mm = make_ecg({ld: {"st_j": -0.30, "st_j80": -0.10, "t_pos_amp": 1.10} for ld in ("V2", "V3", "V4")})
+    assert rule_status("de_winter", at_1mm) == PRESENT
+    assert rule_status("de_winter", at_3mm) == PRESENT
+    # configurable max_std_mv allows overriding the 3 mm cap when desired
+    assert rule_status("de_winter", ecg, params={"max_std_mv": 0.6}) == PRESENT
 
 
 WELLENS_A = POSITIVE_BUILDER["wellens_type_a"].ecg
@@ -715,10 +725,16 @@ def test_diffuse_std_near_misses():
         leads = ("I", "II", "III", "aVF", "V4", "V5", "V6", "aVL")[:n_std]
         return make_ecg({**{ld: flat_st(-0.15) for ld in leads}, "aVR": {"st_j": avr}, "V1": {"st_j": v1}})
 
+    # ESC 2023 threshold: STD >= 1 mm in >= 6 surface leads with STE in aVR and/or V1
     assert rule_status("diffuse_std_avr_ste", ecg(8, 0.15)) == PRESENT
-    assert rule_status("diffuse_std_avr_ste", ecg(6, 0.15)) == BORDERLINE
-    assert rule_status("diffuse_std_avr_ste", ecg(8, -0.05)) == ABSENT     # no STE in aVR/V1
-    assert rule_status("diffuse_std_avr_ste", ecg(8, -0.05, v1=0.10)) == PRESENT  # STE in V1 suffices
+    assert rule_status("diffuse_std_avr_ste", ecg(6, 0.15)) == PRESENT
+    assert rule_status("diffuse_std_avr_ste", ecg(5, 0.15)) == BORDERLINE
+    assert rule_status("diffuse_std_avr_ste", ecg(4, 0.15)) == ABSENT
+    assert rule_status("diffuse_std_avr_ste", ecg(6, -0.05)) == ABSENT     # no STE in aVR/V1
+    assert rule_status("diffuse_std_avr_ste", ecg(6, -0.05, v1=0.10)) == PRESENT  # STE in V1 suffices
+    # Knotts 2013 stricter > 7 leads criterion via params override
+    assert rule_status("diffuse_std_avr_ste", ecg(6, 0.15),
+                       params={"min_leads": 8, "borderline_min_leads": 6}) == BORDERLINE
 
 
 def test_diffuse_std_is_high_risk_category():
@@ -810,15 +826,22 @@ def test_new_bifascicular_block_newness():
     assert rule_status("new_bifascicular_block", rbbb_ecg(), prior=make_ecg()) == NA
 
 
-@pytest.mark.xfail(strict=True, reason=(
-    "engine.py:153 classifies the prior ECG with the *current* ClinicalContext, so "
-    "conduction_overrides meant for the current ECG (rbbb/lafb) are also applied to the prior; "
-    "a normal prior then 'has' RBBB+LAFB and the block is never new"))
 def test_new_bifascicular_block_with_overridden_flags_and_normal_prior():
     ecg = make_ecg({"V2": {"st_j": 0.25}, "V3": {"st_j": 0.25}})
     f = rule_finding("new_bifascicular_block", ecg, prior=make_ecg(),
                      conduction_overrides={"rbbb": True, "lafb": True})
     assert f.status == PRESENT, f.explanation
+
+
+def test_prior_ecg_does_not_inherit_current_conduction_overrides():
+    # Even if current ECG overrides lvh=True or lbbb=True, prior ECG is classified from its own
+    # measurements (preserving patient sex/age for Cornell LVH).
+    ecg = make_ecg({"V2": {"st_j": 0.25}, "V3": {"st_j": 0.25}})
+    prior = make_ecg({"aVL": {"r_amp": 1.2}})  # Cornell LVH in women only (2.2 > 2.0)
+    f = rule_finding("new_bifascicular_block", ecg, prior=prior, sex=Sex.FEMALE,
+                     conduction_overrides={"rbbb": True, "lafb": True})
+    assert f.status == PRESENT
+    assert classify_conduction(prior, ClinicalContext(sex=Sex.FEMALE)).lvh_cornell is True
 
 
 # =============================================================================================
@@ -925,3 +948,16 @@ def test_qrs_axis_from_leads():
     # I area (0.8-0.05-0.1)*30 = 19.5, aVF area (0.8-0.04-0.15)*30 = 18.3 -> atan2 = 43.2 deg
     assert qrs_axis_from_leads(ecg) == pytest.approx(43.18, abs=0.1)
     assert classify_conduction(ecg).qrs_axis_deg == pytest.approx(43.18, abs=0.1)
+
+
+def test_all_bibliography_references_have_verified_identifier():
+    from omi_rules.rules import refs
+    from omi_rules.rules.base import Reference
+
+    all_refs = [v for v in vars(refs).values() if isinstance(v, Reference)]
+    assert len(all_refs) >= 40
+    for ref in all_refs:
+        assert ref.doi or ref.pmid, f"Reference {ref.key} lacks both DOI and PMID"
+    assert "Talebi S" in refs.HASSEN2014.citation
+    assert "1326.e3" in refs.DURANT2015.citation
+    assert "Bracey A" in refs.GOSS2025.citation and "2025;91:153931" in refs.GOSS2025.citation

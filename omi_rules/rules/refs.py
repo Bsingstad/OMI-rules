@@ -42,30 +42,32 @@ MEYERS2025_HATW = R("Meyers2025HATW", "Meyers HP, Simancik F, Herman R, Rafajdus
                     note="HATW score equations from Figure 2 of the article")
 SMITH_MEYERS2023 = R("SmithMeyers2023", "Smith SW, Meyers HP. Hyperacute T-waves can be a useful sign of "
                      "occlusion myocardial infarction if appropriately defined. Ann Emerg Med. "
-                     "2023;82:203-206.")
+                     "2023;82:203-206.", doi="10.1016/j.annemergmed.2023.01.011", pmid="36872197")
 DEWINTER2008 = R("deWinter2008", "de Winter RJ, Verouden NJW, Wellens HJJ, Wilde AAM. A new ECG sign of "
                  "proximal LAD occlusion. N Engl J Med. 2008;359:2071-2073.", doi="10.1056/NEJMc0804737")
 VEROUDEN2009 = R("Verouden2009", "Verouden NJ, Koch KT, Peters RJ, et al. Persistent precordial "
                  "'hyperacute' T-waves signify proximal left anterior descending artery occlusion. "
-                 "Heart. 2009;95:1701-1706.", pmid="19620137")
+                 "Heart. 2009;95:1701-1706.", doi="10.1136/hrt.2009.174557", pmid="19620137")
 DEZWAAN1982 = R("deZwaan1982", "de Zwaan C, Bar FW, Wellens HJ. Characteristic electrocardiographic "
                 "pattern indicating a critical stenosis high in left anterior descending coronary artery "
                 "in patients admitted because of impending myocardial infarction. Am Heart J. "
-                "1982;103:730-736.")
+                "1982;103:730-736.", doi="10.1016/0002-8703(82)90480-x", pmid="6121481")
 DEZWAAN1989 = R("deZwaan1989", "de Zwaan C, Bar FW, Janssen JH, et al. Angiographic and clinical "
                 "characteristics of patients with unstable angina showing an ECG pattern indicating "
-                "critical narrowing of the proximal LAD coronary artery. Am Heart J. 1989;117:657-665.")
+                "critical narrowing of the proximal LAD coronary artery. Am Heart J. 1989;117:657-665.",
+                doi="10.1016/0002-8703(89)90742-4", pmid="2784024")
 RHINEHARDT2002 = R("Rhinehardt2002", "Rhinehardt J, Brady WJ, Perron AD, Mattu A. Electrocardiographic "
-                   "manifestations of Wellens' syndrome. Am J Emerg Med. 2002;20:638-643.")
-HASSEN2014 = R("Hassen2014", "Hassen GW, Costea A, Smith T, et al. Lead aVL on electrocardiogram: "
+                   "manifestations of Wellens' syndrome. Am J Emerg Med. 2002;20:638-643.",
+                   doi="10.1053/ajem.2002.34800", pmid="12442245")
+HASSEN2014 = R("Hassen2014", "Hassen GW, Talebi S, Fernaine G, Kalantari H. Lead aVL on electrocardiogram: "
                "emerging as important lead in early diagnosis of myocardial infarction? Am J Emerg Med. "
-               "2014;32:785-788.")
+               "2014;32:785-788.", doi="10.1016/j.ajem.2014.02.038", pmid="24792939")
 MANNO1983 = R("Manno1983", "Manno BV, Hakki AH, Iskandrian AS, Hare T. Significance of the upright T "
               "wave in precordial lead V1 in adults with coronary artery disease. J Am Coll Cardiol. "
-              "1983;1:1213-1215.")
+              "1983;1:1213-1215.", doi="10.1016/s0735-1097(83)80132-6", pmid="6833662")
 GERSON1979 = R("Gerson1979", "Gerson MC, Phillips JF, Morris SN, McHenry PL. Exercise-induced U-wave "
                "inversion as a marker of stenosis of the left anterior descending coronary artery. "
-               "Circulation. 1979;60:1014-1020.")
+               "Circulation. 1979;60:1014-1020.", doi="10.1161/01.cir.60.5.1014", pmid="487534")
 
 # ---- ST-segment patterns --------------------------------------------------------------------
 ASLANGER2020 = R("Aslanger2020", "Aslanger E, Yildirimturk O, Simsek B, et al. A new electrocardiographic "
@@ -75,7 +77,8 @@ LITTMANN2016 = R("Littmann2016", "Littmann L. South African flag sign: a teachin
                  "recognition of high lateral infarct. Am J Emerg Med. 2016;34:107-109.",
                  doi="10.1016/j.ajem.2015.10.022")
 DURANT2015 = R("Durant2015", "Durant E, Singh A. Acute first diagonal artery occlusion: a characteristic "
-               "pattern of ST elevation in noncontiguous leads. Am J Emerg Med. 2015;33:277-279.")
+               "pattern of ST elevation in noncontiguous leads. Am J Emerg Med. 2015;33:1326.e3-1326.e5.",
+               doi="10.1016/j.ajem.2015.02.008", pmid="25722286")
 MEYERS2021_JAHA = R("Meyers2021JAHA", "Meyers HP, Bracey A, Lee D, et al. Ischemic ST-segment depression "
                     "maximal in V1-V4 (versus V5-V6) of any amplitude is specific for occlusion myocardial "
                     "infarction (versus nonocclusive ischemia). J Am Heart Assoc. 2021;10:e022866.",
@@ -93,15 +96,19 @@ SMITH2012_FORMULA = R("Smith2012Formula", "Smith SW, Khalil A, Henry TD, et al. 
 DRIVER2017 = R("Driver2017", "Driver BE, Khalil A, Henry T, et al. A new 4-variable formula to "
                "differentiate normal variant ST segment elevation in V2-V4 (early repolarization) from "
                "subtle left anterior descending coronary occlusion - adding QRS amplitude of V2 improves "
-               "the model. J Electrocardiol. 2017;50:561-569.", pmid="28460689")
+               "the model. J Electrocardiol. 2017;50:561-569.",
+               doi="10.1016/j.jelectrocard.2017.04.005", pmid="28460689")
 BOZBEYOGLU2018 = R("Bozbeyoglu2018", "Bozbeyoglu E, Aslanger E, Yildirimturk O, et al. A tale of two "
                    "formulas: differentiation of subtle anterior MI from benign ST segment elevation. "
-                   "Ann Noninvasive Electrocardiol. 2018;23:e12568.", pmid="29938879")
-GOSS2025 = R("Goss2025", "Goss L, Meyers HP, Friedman B, Smith SW. Precordial swirl sign: a new ECG "
-             "pattern of left anterior descending artery occlusion myocardial infarction. "
-             "J Electrocardiol. 2025:153931.", note="article number 153931")
-NI2026 = R("Ni2026", "Ni et al. A new and modified northern occlusion myocardial infarction pattern. "
-           "J Electrocardiol. 2026;95:154212.", pmid="41719915")
+                   "Ann Noninvasive Electrocardiol. 2018;23:e12568.",
+                   doi="10.1111/anec.12568", pmid="29938879")
+GOSS2025 = R("Goss2025", "Goss L, Meyers HP, Friedman B, Bracey A, Smith SW. Precordial swirl sign: a new "
+             "ECG pattern of left anterior descending artery occlusion myocardial infarction. "
+             "J Electrocardiol. 2025;91:153931.",
+             doi="10.1016/j.jelectrocard.2025.153931", pmid="40319770")
+NI2026 = R("Ni2026", "Ni H, Wan X, Shi T, Gao Z, Pan H. A new and modified northern occlusion myocardial "
+           "infarction pattern. J Electrocardiol. 2026;95:154212.",
+           doi="10.1016/j.jelectrocard.2026.154212", pmid="41719915")
 BISCHOF2016 = R("Bischof2016", "Bischof JE, Worrall C, Thompson P, Marti D, Smith SW. ST depression in "
                 "lead aVL differentiates inferior ST-elevation myocardial infarction from pericarditis. "
                 "Am J Emerg Med. 2016;34:149-154.", doi="10.1016/j.ajem.2015.09.035")
@@ -120,7 +127,8 @@ YAMAJI2001 = R("Yamaji2001", "Yamaji H, Iwasaki K, Kusachi S, et al. Prediction 
                doi="10.1016/S0735-1097(01)01563-7")
 KNOTTS2013 = R("Knotts2013", "Knotts RJ, Wilson JM, Kim E, Huang HD, Birnbaum Y. Diffuse ST depression "
                "with ST elevation in aVR: is this pattern specific for global ischemia due to left main "
-               "coronary artery disease? J Electrocardiol. 2013;46:240-248.")
+               "coronary artery disease? J Electrocardiol. 2013;46:240-248.",
+               doi="10.1016/j.jelectrocard.2012.12.016", pmid="23312698")
 
 # ---- conduction ---------------------------------------------------------------------------------
 SGARBOSSA1996 = R("Sgarbossa1996", "Sgarbossa EB, Pinski SL, Barbagelata A, et al. Electrocardiographic "
@@ -136,7 +144,8 @@ MEYERS2015 = R("Meyers2015", "Meyers HP, Limkakeng AT Jr, Jaffa EJ, et al. Valid
                doi="10.1016/j.ahj.2015.09.005")
 DODD2021 = R("Dodd2021", "Dodd KW, Zvosec DL, Hart MA, et al. Electrocardiographic diagnosis of acute "
              "coronary occlusion myocardial infarction in ventricular paced rhythm using the modified "
-             "Sgarbossa criteria. Ann Emerg Med. 2021;78:517-529.", pmid="34172301")
+             "Sgarbossa criteria. Ann Emerg Med. 2021;78:517-529.",
+             doi="10.1016/j.annemergmed.2021.03.036", pmid="34172301")
 DIMARCO2020 = R("DiMarco2020", "Di Marco A, Rodriguez M, Cinca J, et al. New electrocardiographic "
                 "algorithm for the diagnosis of acute myocardial infarction in patients with left bundle "
                 "branch block. J Am Heart Assoc. 2020;9:e015573.", doi="10.1161/JAHA.119.015573")
@@ -146,7 +155,7 @@ WIDIMSKY2012 = R("Widimsky2012", "Widimsky P, Rohac F, Stasek J, et al. Primary 
                  "Eur Heart J. 2012;33:86-95.", doi="10.1093/eurheartj/ehr291")
 NEUMANN2019 = R("Neumann2019", "Neumann JT, Sorensen NA, Rubsamen N, et al. Right bundle branch block in "
                 "patients with suspected myocardial infarction. Eur Heart J Acute Cardiovasc Care. "
-                "2019;8:161-166.")
+                "2019;8:161-166.", doi="10.1177/2048872618809700", pmid="30362813")
 
 # ---- mimics -------------------------------------------------------------------------------------
 KLEIN2015 = R("Klein2015", "Klein LR, Shroff GR, Beeman W, Smith SW. Electrocardiographic criteria to "
@@ -169,4 +178,5 @@ ZEPPENFELD2022 = R("Zeppenfeld2022", "Zeppenfeld K, Tfelt-Hansen J, de Riva M, e
 ADLER2015 = R("Adler2015", "Adler Y, Charron P, Imazio M, et al. 2015 ESC Guidelines for the diagnosis "
               "and management of pericardial diseases. Eur Heart J. 2015;36:2921-2964.",
               doi="10.1093/eurheartj/ehv318")
-LEVIS2013 = R("Levis2013", "Levis JT. ECG diagnosis: hyperkalemia. Perm J. 2013;17(1):69.")
+LEVIS2013 = R("Levis2013", "Levis JT. ECG diagnosis: hyperkalemia. Perm J. 2013;17(1):69.",
+              doi="10.7812/TPP/12-088", pmid="23596374")
